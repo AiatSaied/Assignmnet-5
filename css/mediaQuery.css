@@ -1,0 +1,142 @@
+@media (max-width: 1200px) {
+  /* Sidebar Section */
+  .sidebar {
+    width: 64px;
+  }
+  .sidebar .sidebar-content {
+    padding: 12px;
+  }
+  .sidebar .logo {
+    justify-content: center;
+  }
+  .sidebar .logo .logo-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .sidebar .logo .logo-icon i {
+    font-size: 16px;
+  }
+  .sidebar .logo .logo-title {
+    display: none;
+  }
+  .sidebar .main-links ul li .active,
+  .sidebar .main-links ul li .link {
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .sidebar .main-links ul li .active span,
+  .sidebar .main-links ul li .link span {
+    display: none;
+  }
+  .sidebar .quick-actions h3 {
+    display: none;
+  }
+  .sidebar .quick-actions button span {
+    display: none;
+  }
+  /* Content Section */
+  .main-content {
+    padding-bottom: 32px;
+    padding: 16px;
+    margin-right: 64px;
+  }
+  .main-content header {
+    margin-bottom: 40px;
+  }
+  .main-content .dashboard {
+    grid-template-columns: repeat(2, minmax(0px, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .main-content .summary-cards .card .amount {
+    font-size: 30px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .main-content header {
+    margin-bottom: 24px;
+  }
+  .main-content .summary-cards .card .amount {
+    font-size: 24px;
+  }
+  .main-content .dashboard {
+    grid-template-columns: repeat(1, minmax(0px, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .sidebar {
+    width: 50px;
+  }
+  .main-content header .container {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .main-content header .header-right {
+    gap: 12px;
+    width: 100%;
+  }
+  .logo-title p {
+    font-size: 12px;
+  }
+  .main-content .header-right .logo-status {
+    padding: 4px 8px;
+  }
+  .main-content .header-right .logo-status .online {
+    font-size: 12px;
+  }
+  .main-content header .header-left {
+    gap: 8px;
+    justify-content: space-between;
+    width: auto;
+  }
+  .main-content .header-left .icons {
+    gap: 4px;
+  }
+  .main-content .header-left .icons button {
+    width: 32px;
+    height: 32px;
+  }
+  .main-content .header-left .icons button i {
+    font-size: 14px;
+  }
+  .main-content .header-left .user-profile .user-info {
+    gap: 8px;
+  }
+  .main-content .header-left .user-profile .user-info {
+    display: none;
+  }
+  .main-content .header-left .user-profile .user-info .name {
+    font-size: 12px;
+  }
+  .main-content .header-left .user-profile .user-info .role {
+    display: none;
+  }
+  .main-content .header-left .user-profile img {
+    width: 32px;
+    height: 32px;
+  }
+  .main-content .header-left .icons .notification::before {
+    width: 12px;
+    height: 12px;
+  }
+  .main-content .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0px, 1fr));
+  }
+  .main-content .dashboard .notification-card {
+    padding: 16px;
+  }
+  .main-content .dashboard .notification-card .title h3,
+  .dashboard .transaction-card .transaction-header h3 {
+    font-size: 16px;
+  }
+  .dashboard .transaction-card .transaction-header span,
+  .dashboard .transaction-card .transaction-table table {
+    font-size: 12px;
+  }
+}
