@@ -41,10 +41,6 @@ ul {
 button {
   font-family: inherit;
 }
-/* .container {
-  width: 84%;
-  margin-inline: auto;
-} */
 
 .body-content {
   background-color: #fbf9fa;
@@ -329,7 +325,8 @@ button {
 .main-content .header-right .logo-icon {
   flex-shrink: 0;
 }
-.main-content .header-right .logo-status {
+.main-content .header-right .logo-status,
+.main-content .online-status {
   padding: 6px 12px;
   padding-right: 24px;
   background-color: #f0fdf4;
@@ -343,13 +340,15 @@ button {
   -ms-border-radius: 8px;
   -o-border-radius: 8px;
 }
-.main-content .header-right .logo-status .online {
+.main-content .header-right .logo-status .online,
+.main-content .online-status .online {
   font-size: 14px;
   font-weight: 500;
   color: #008236;
   position: relative;
 }
-.main-content .header-right .logo-status .online::before {
+.main-content .header-right .logo-status .online::before,
+.main-content .online-status .online::before {
   content: "";
   position: absolute;
   width: 8px;
@@ -488,7 +487,29 @@ button {
   -ms-border-radius: 12px;
   -o-border-radius: 12px;
 }
-
+.main-content .online-status {
+  width: 100%;
+  display: none;
+}
+.main-content .online-status .online {
+  font-size: 12px;
+}
+.main-content .header-right .logo-status .online::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #00c951;
+  border-radius: 50%;
+  left: 40px;
+  top: 7px;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  animation: pulse 2s infinite;
+  -webkit-animation: pulse 2s linear infinite;
+}
 /* Summary Cards Section */
 .main-content .summary-cards {
   display: grid;
@@ -550,11 +571,11 @@ button {
   background-color: white;
   border: var(--main-border);
   border-radius: 16px;
+  box-shadow: var(--main-shadow);
   -webkit-border-radius: 16px;
   -moz-border-radius: 16px;
   -ms-border-radius: 16px;
   -o-border-radius: 16px;
-  box-shadow: var(--main-shadow);
 }
 /* Notification card */
 .main-content .dashboard .notification-card .title {
@@ -854,7 +875,7 @@ button {
 .dashboard .transaction-card .transaction-table tbody tr td .recreation i {
   margin-left: 6px;
 }
-.dashboard .transaction-card .transaction-table tbody tr td .date {
+.dashboard .transaction-card .transaction-table tbody tr td.date {
   color: #4a5565;
   padding: 16px 8px;
 }
@@ -1212,7 +1233,7 @@ button {
 }
 .dashboard .income-vs-expenses-card .card-chart {
   width: 100%;
-  /* height: 192px; */
+  height: 192px;
 }
 .dashboard .income-vs-expenses-card .card-chart .chart-legend {
   display: flex;
@@ -1344,7 +1365,6 @@ button {
   -moz-transition: 0.7s;
   -ms-transition: 0.7s;
   -o-transition: 0.7s;
-  /* transition: transform .7s cubic-bezier(.2, .9, .3, 1); */
 }
 .payment-card .credit-card:hover .card-content {
   transform: rotateY(180deg);
@@ -1459,8 +1479,8 @@ button {
 .payment-card .credit-card .card-front .card-bottom .code {
   font-size: 20px;
   margin-bottom: 8px;
-  font-weight: bold;
   font-family: "Courier New", Courier, monospace;
+  letter-spacing: -1;
 }
 .payment-card .credit-3 .card-front .card-bottom .code {
   font-family: "IBM Plex Sans Arabic", sans-serif;
@@ -1612,7 +1632,7 @@ button {
   color: #6a7282;
   font-size: 12px;
 }
-.account-summary-card .account-cards .credit .nagative {
+.account-summary-card .account-cards .credit .negative {
   color: #e7000b;
 }
 

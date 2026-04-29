@@ -1,4 +1,4 @@
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   /* Sidebar Section */
   .sidebar {
     width: 64px;
@@ -31,9 +31,14 @@
   .sidebar .quick-actions h3 {
     display: none;
   }
+  .sidebar .quick-actions button {
+    justify-content: center;
+    padding: 8px;
+  }
   .sidebar .quick-actions button span {
     display: none;
   }
+
   /* Content Section */
   .main-content {
     padding-bottom: 32px;
@@ -46,39 +51,93 @@
   .main-content .dashboard {
     grid-template-columns: repeat(2, minmax(0px, 1fr));
   }
+  .main-content .dashboard .income-vs-expenses-card {
+    order: 2;
+  }
+  .dashboard .transaction-card {
+    order: 3;
+  }
+  .dashboard .account-summary-card {
+    order: 3;
+  }
 }
-
 @media (max-width: 992px) {
   .main-content .summary-cards .card .amount {
-    font-size: 30px;
+    font-size: 24px;
+  }
+}
+@media (max-width: 1400px) and (min-width: 1200px) {
+  .dashboard .budget-overview .budget-summary .first-row,
+  .budget-overview .budget-cards .budget-item .item-content {
+    flex-direction: column;
+  }
+  .budget-overview .budget-summary .first-row .total,
+  .budget-overview .budget-cards .budget-item .item-content .right-labels {
+    align-self: flex-start;
+  }
+  .budget-overview .budget-summary .first-row .remaining,
+  .budget-overview .budget-cards .budget-item .item-content .left-labels {
+    align-self: flex-end;
+  }
+}
+@media (max-width: 992px) and (min-width: 768px) {
+  .dashboard .budget-overview .budget-summary .first-row,
+  .budget-overview .budget-cards .budget-item .item-content {
+    flex-direction: column;
+  }
+  .budget-overview .budget-summary .first-row .total,
+  .budget-overview .budget-cards .budget-item .item-content .right-labels {
+    align-self: flex-start;
+  }
+  .budget-overview .budget-summary .first-row .remaining,
+  .budget-overview .budget-cards .budget-item .item-content .left-labels {
+    align-self: flex-end;
+  }
+  .dashboard .account-summary-card .account-cards .account {
+    flex-direction: column;
+  }
+  .account-summary-card .account-cards .account .account-details {
+    align-self: flex-start;
+  }
+  .account-summary-card .account-cards .account .positive,
+  .account-summary-card .account-cards .credit .negative {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 1350px) and (min-width: 1280px) {
+  .payment-card .credit-card .card-front .card-bottom .code {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 800px) and (min-width: 768px) {
+  .payment-card .credit-card .card-front .card-bottom .code {
+    font-size: 17px;
   }
 }
 
 @media screen and (max-width: 768px) {
+  .sidebar {
+    width: 320px;
+    transition: transform 0.3s;
+    transform: translate(100%);
+    -webkit-transition: transform 0.3s;
+    -moz-transition: transform 0.3s;
+    -ms-transition: transform 0.3s;
+    -o-transition: transform 0.3s;
+    -webkit-transform: translate(100%);
+    -moz-transform: translate(100%);
+    -ms-transform: translate(100%);
+    -o-transform: translate(100%);
+  }
+  .main-content {
+    margin-right: 0;
+    padding: 16px;
+    padding-bottom: 32px;
+  }
   .main-content header {
     margin-bottom: 24px;
-  }
-  .main-content .summary-cards .card .amount {
-    font-size: 24px;
-  }
-  .main-content .dashboard {
-    grid-template-columns: repeat(1, minmax(0px, 1fr));
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .sidebar {
-    width: 50px;
-  }
-  .main-content header .container {
-    padding: 16px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .main-content header .header-right {
-    gap: 12px;
-    width: 100%;
   }
   .logo-title p {
     font-size: 12px;
@@ -89,10 +148,55 @@
   .main-content .header-right .logo-status .online {
     font-size: 12px;
   }
+  .main-content .dashboard {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .dashboard .transaction-card,
+  .dashboard .budget-overview,
+  .dashboard .payment-card {
+    grid-column: span 1 / span 1;
+    grid-row: auto;
+  }
+  .main-content .dashboard .income-vs-expenses-card {
+    order: 5;
+  }
+  .dashboard .transaction-card {
+    order: 2;
+  }
+  .dashboard .account-summary-card {
+    order: 5;
+  }
+  .main-content .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0px, 1fr));
+  }
+  .main-content .summary-cards .card .amount {
+    font-size: 36px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .main-content header .container {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .main-content header .header-right {
+    gap: 12px;
+    width: 100%;
+  }
+  .main-content .header-right .logo-status {
+    display: none;
+  }
+  .main-content .online-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .main-content header .header-left {
     gap: 8px;
     justify-content: space-between;
-    width: auto;
   }
   .main-content .header-left .icons {
     gap: 4px;
